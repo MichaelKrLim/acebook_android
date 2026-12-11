@@ -1,6 +1,10 @@
 package com.example.acebook_android.ui.main
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,11 +16,29 @@ import com.example.acebook_android.ApiUtil.Post
 import com.example.acebook_android.Login
 import com.example.acebook_android.TokenManager
 import androidx.compose.foundation.lazy.items
-
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.example.acebook_android.ApiUtil
 
 @Composable
 fun PostCard(post: Post) {
-    Text(post.content ?: "")
+    Row(Modifier.padding(8.dp).fillMaxWidth()) {
+        Column(Modifier.padding(start = 10.dp).fillMaxWidth()) {
+            Text(post.content ?: "")
+
+            if (post.imageUrl != null) {
+                AsyncImage(
+                    model = ApiUtil.API_URL + post.imageUrl,
+                    contentDescription = ("Image posted by " + post.author?.username),
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier.fillMaxWidth().padding(8.dp)
+                )
+            }
+
+        }
+    }
 }
 
 @Composable
@@ -26,9 +48,11 @@ fun FeedScreen(
 ) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.checkValidToken { isValid -> if (!isValid) navigateTo(Login) }
+
+        viewModel.getPosts(TokenManager.token ?: "")
     }
 
-    viewModel.getPosts(TokenManager.token ?: "")
+
     Column() {
         Text("Latest Posts")
         LazyColumn() {
