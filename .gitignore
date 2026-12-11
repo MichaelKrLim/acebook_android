@@ -1,0 +1,48 @@
+# Gradle & Build outputs
+.gradle/
+build/
+*/build/
+out/
+bin/
+gen/
+release/
+
+# Kotlin (K2 / Gradle plugin caches)
+.kotlin/
+
+# Android / Jetpack Compose artifacts
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+*.hprof
+captures/
+.navigation/
+
+# Local environment & Signing keys
+local.properties
+*.jks
+*.keystore
+# Uncomment below if keeping Firebase config private
+# google-services.json
+
+# Native / NDK (if used)
+.cxx/
+.externalNativeBuild/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Keep Gradle Wrapper files tracked
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
