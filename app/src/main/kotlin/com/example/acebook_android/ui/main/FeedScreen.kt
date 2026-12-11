@@ -1,5 +1,6 @@
 package com.example.acebook_android.ui.main
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,10 @@ import com.example.acebook_android.ApiUtil.Post
 import com.example.acebook_android.Login
 import com.example.acebook_android.TokenManager
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -24,21 +29,32 @@ import com.example.acebook_android.ApiUtil
 
 @Composable
 fun PostCard(post: Post) {
-    Row(Modifier.padding(8.dp).fillMaxWidth()) {
-        Column(Modifier.padding(start = 10.dp).fillMaxWidth()) {
-            Text(post.content ?: "")
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical=6.dp),
+        shape= RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+        ) {
+        Row(Modifier.padding(8.dp).fillMaxWidth()) {
+            Column(Modifier.padding(start = 10.dp).fillMaxWidth()) {
+                Text(post.content ?: "")
 
-            if (post.imageUrl != null) {
-                AsyncImage(
-                    model = ApiUtil.API_URL + post.imageUrl,
-                    contentDescription = ("Image posted by " + post.author?.username),
-                    contentScale = ContentScale.FillWidth,
-                    modifier = Modifier.fillMaxWidth().padding(8.dp)
-                )
+                if (post.imageUrl != null) {
+                    AsyncImage(
+                        model = ApiUtil.API_URL + post.imageUrl,
+                        contentDescription = ("Image posted by " + post.author?.username),
+                        contentScale = ContentScale.FillWidth,
+                        modifier = Modifier.fillMaxWidth().padding(8.dp)
+                    )
+                }
+
             }
-
         }
     }
+
+
 }
 
 @Composable
