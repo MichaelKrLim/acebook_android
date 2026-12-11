@@ -22,10 +22,26 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.acebook_android.ApiUtil
+
+
+@Composable
+fun AuthorCard(author: ApiUtil.Author) {
+    Row() {
+        AsyncImage(
+            model = author.avatar,
+            contentDescription = "${author.username}'s profile picture",
+            contentScale = ContentScale.FillWidth,
+            modifier = Modifier.size(30.dp).padding(start = 0.dp, end = 8.dp).clip(RoundedCornerShape(12.dp))
+        )
+
+        author?.username?.let { Text(it) }
+    }
+}
 
 @Composable
 fun PostCard(post: Post) {
@@ -39,6 +55,11 @@ fun PostCard(post: Post) {
         ) {
         Row(Modifier.padding(8.dp).fillMaxWidth()) {
             Column(Modifier.padding(start = 10.dp).fillMaxWidth()) {
+                if (post.author != null) {
+                    AuthorCard(post.author)
+
+                }
+
                 Text(post.content ?: "")
 
                 if (post.imageUrl != null) {
