@@ -3,6 +3,7 @@ package com.example.acebook_android
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonIgnoreUnknownKeys
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -46,7 +47,8 @@ object ApiUtil {
     data class Poll(
         val options: List<Option>?,
         val expires: String?,
-        @SerialName("_id") val id: String?
+        @SerialName("_id") val id: String?,
+        val userVote: Int?
     )
 
     @Serializable
@@ -59,23 +61,23 @@ object ApiUtil {
         val updatedAt: String?
     )
 
+    @JsonIgnoreUnknownKeys
     @Serializable
     data class Post(
         @SerialName("_id") val id: String?,
         val content: String?,
         val author: Author?,
-        val poll: Poll?,
+        val poll: Poll? = null,
         val upvotes: List<String>?,
         val downvotes: List<String>?,
         val score: Int?,
         val tags: List<String>?,
-        val resharedPostId: String?,
+        val resharedPostId: String? = null,
         val imageUrl: String?,
         val deletedAt: String?,
         val createdAt: String?,
         val updatedAt: String?,
         val comments: List<Comment>?,
-        val userVote: Int?
     )
 
     @Serializable
@@ -96,11 +98,15 @@ interface Api {
     suspend fun getPosts(@Header("Authorization") token: String): ApiUtil.Posts;
 }
 
+
+val json = Json {
+    ignoreUnknownKeys = true
+}
 val retrofit = Retrofit.Builder()
     .baseUrl(ApiUtil.API_URL)
     .addConverterFactory(
-        Json.asConverterFactory(
-            "application/json; charset=utf-8".toMediaType()
+        json.asConverterFactory(
+            "application/json; charset=utf-8".toMediaType(),
         )
     )
     .build();
